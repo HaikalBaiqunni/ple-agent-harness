@@ -1,0 +1,6 @@
+# Keys for local runs (--env-file) stay out of git and out of the build.
+*.env
+.venv/
+__pycache__/
+*.pyc
+runs/

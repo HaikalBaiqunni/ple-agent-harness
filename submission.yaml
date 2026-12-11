@@ -1,0 +1,36 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+name: ple-harness
+model_api: google-cloud/gemini-4-hydrogen
+install: >-
+  uv venv --python 3.12 /opt/harness/venv
+  && uv pip install --python /opt/harness/venv/bin/python -r {src}/requirements.txt
+serve: /opt/harness/venv/bin/python {src}/serve.py
+env:
+  # Gemini 4 Hydrogen, priced as the competition prices it (per 1M tokens:
+  # $1.50 input, $0.075 cached input, $7.50 output). Each task stops at a
+  # spend cap. Tool results are clipped at 6000 chars (the model saw ~96% of
+  # the input files it opened in replays of recorded runs, vs ~89% at 3000,
+  # and no gain above 6000); prompts are compacted at 30K tokens keeping the
+  # last 6 results whole, which replays at the cost of the old 3000/12 setup.
+  TOOL_RESULT_CHARS: "6000"
+  COMPACT_AT_TOKENS: "30000"
+  KEEP_RECENT_RESULTS: "6"
+  MAX_OUTPUT_TOKENS: "16000"
+  REASONING_EFFORT: "medium"
+  BUDGET_USD: "0.5"
+  PRICE_IN: "1.5"
+  PRICE_CACHED: "0.075"
+  PRICE_OUT: "7.5"
