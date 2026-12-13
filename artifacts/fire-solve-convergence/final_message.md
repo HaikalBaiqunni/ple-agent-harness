@@ -1,0 +1,28 @@
+### Deliverable Produced
+- **File:** `/filesystem/CFDME-2025-041_transient_solve_disposition_revA.docx` (built via `/tmp/ple/build_disposition.py`, dated **10/10/2025**, on The CFD ME letterhead with PE reviewer/stamp block and stamp boundary language).
+- *(Note: The initial complete draft was written and verified on disk at `/filesystem/CFDME-2025-041_transient_solve_disposition_revA.docx` prior to completing the detailed extraction of the remaining lines of `log.solve_20251009_attempt3.txt` and `CFDME_Modeling_Standards_Fire_rev4.pdf` before the tool-call budget was exhausted; therefore, the key findings from the full record verified up to that point are summarized below alongside what is in the delivered file.)*
+
+---
+
+### Key Findings & Disposition Summary (CFDME-2025-041, Ocotillo WUI Phase 1)
+
+1. **Disposition:** **REJECT / HOLD Attempt 3** — Do **not** proceed to a fourth steady-solve attempt (`CFDME_Modeling_Standards_Fire_rev4.pdf` §§2–3, §7). Authorize a transient LES rebuild using the firm `fireFoam` reference setup (`Firm/Standards/Reference_Cases/fireFoam_transient_controlDict.txt`).
+
+2. **No Steady Solution Exists:**
+   - Per `CFDME-2025-041_scoping_memo_20251008.docx` (rev A, 10/08/2025) and `CFDME_Modeling_Standards_Fire_rev4.pdf` §2, across the SOW §3.1 wind envelope ($5\text{–}12\ \text{m/s}$), the Froude number is $\mathrm{Fr} = 0.92\text{–}2.21$ ($\sim\mathcal{O}(1)$), placing the $Q = 30.1\ \text{MW}$, $D = 3.0\ \text{m}$ ($D^* = 3.76\ \text{m}$) fire in the **mixed-convection** reacting-plume regime. Buoyant vortex puffing is inherently unsteady.
+   - Expected Cetegen–Ahmed puffing frequency (`CFDME_Modeling_Standards_Fire_rev4.pdf` §4): $f = 1.5\,D^{-1/2} = 1.5\,(3.0\ \text{m})^{-1/2} = \mathbf{0.87\ \text{Hz}}$, corresponding to period $T = 1/f = \mathbf{1.15\ \text{s}}$.
+   - In `log.solve_20251009_attempt3.txt`, Mulshi forced `fireFoam -parallel` into an outer `SIMPLE` loop (`pimple.nOuterCorrectors = 1`, `endTime = 3000` iterations, `deltaT = 1`). Around iteration `Time = 400`, `Ux/Uy/Uz` initial residuals plateaued with periodic oscillation (`// Ux/Uy/Uz initial residuals no longer decreasing; small periodic component starts to appear`), `residualControlOverride.dict` was applied by iteration `500`, and monitors continued oscillating through `Time = 3000`.
+
+3. **Non-Conforming Setup Items vs. `CFDME_Modeling_Standards_Fire_rev4.pdf`:**
+   - **Cross-regime reuse without physics rebuild (§7):** `OAS_case_setup_from_DWA.txt` and live `Case/system/controlDict` carried forward `ddtSchemes default steadyState`, first-order `bounded Gauss upwind` advection, and iteration-based `controlDict` entries from the non-reacting high-altitude compressible aerospace case (`CFDME-2024-018`, `DWA_highaltitude_case_setup.txt`).
+   - **Turbulence closure (§3):** Attempt 3 selected `RAS` `kEpsilon` instead of an LES subgrid-scale (SGS) closure.
+   - **Wall / CHT modeling (§6):** Attempt 3 ran as a single fluid region with adiabatic `zeroGradient` temperature and wall functions (`kqRWallFunction`, `omegaWallFunction`, `nutkWallFunction`), omitting the mandatory four-region `chtMultiRegion*` setup (outer leaf, participating-radiation cavity, inner leaf, and discrete 9-gauge $3.8\ \text{mm}$ galvanized steel ties at $600\ \text{mm}$ vertical spacing) and $4\times$ tie–concrete embedment mesh refinement for `OAS-WUI-01_revC` (`OAS-WA-305mm-DW`).
+   - **What carries forward:** Site geometry `OAS-WUI-01_revC` fluid-domain `snappyHexMesh` topology (rebuilt 2025-10-09 morning, subject to adding solid/cavity CHT regions and tie refinement), combustion (`EDC`), radiation (`fvDOM`, 32 rays, `greyMeanCombustion`), and the atmospheric boundary layer wind inlet (`atmBoundaryLayerInletVelocity` with $U_{\text{ref}} = 8.0\ \text{m/s}$, $Z_{\text{ref}} = 6.1\ \text{m}$, $z_0 = 0.03\ \text{m}$, `flowDir` $240^\circ$, plus matching `atmBoundaryLayer*` turbulence inlet conditions per §3.2).
+
+4. **Mesh Verification (`three_grid_study_outputs.txt`, 10/09/2025):**
+   - Covers the three-grid aerodynamic/plume-resolution study on `OAS-WUI-01_revC` ($\Delta x_{\text{bg}} = 1.0\ \text{m},\ 0.7\ \text{m},\ 0.5\ \text{m}$). The fine grid ($\Delta x = 0.5\ \text{m}$) meets both `CFDME_QA_Verification_Standard_rev3.pdf` §5 LES criteria: $D^*/\Delta x = 3.76 / 0.5 = \mathbf{7.52}$ (within the required $5\text{–}10$ band) and Pope resolved-TKE fraction $k_{\text{res}}/(k_{\text{res}} + k_{\text{sgs}}) = \mathbf{0.84}$ ($84\% > 80\%$ minimum).
+   - It does **not** verify multi-region CHT tie–concrete interface refinement (§6) or steady-RANS grid independence.
+
+5. **Cost & Wall-Clock Projection Basis (`20251009_Falk_runtime_projection_basis.eml` & `log.solve_20251009_attempt3.txt`):**
+   - Attempt 3 consumed **6h 41m** (`6h 41m 00s`, $424.3\ \text{CPU-hours}$ across 64 cores on `borrego` nodes `mulshi-node-14..17`, SLURM Job 41304). Because it ran an invalid pseudo-steady `SIMPLE` iteration loop on a non-conforming single-region `RAS` setup, its runtime and field data are **not usable** downstream (neither for production results nor as a steady initial condition, nor as a wall-clock scaling rate).
+   - Per Marguerite Falk's 10/09/2025 projection basis, matrix cost must be projected **linearly in simulated physical seconds** using a run of record on the **actual production (fine) grid**, same solver stack, and same core count, multiplied across the SOW-procured matrix cases, and reported strictly as **solver wall clock** (excluding queue wait, meshing, decomposition, post-processing, and cloud-burst provisioning latency), with the linear-scaling assumption stated explicitly.

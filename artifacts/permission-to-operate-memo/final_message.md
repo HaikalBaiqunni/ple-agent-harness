@@ -1,0 +1,13 @@
+### Deliverable Status
+- **`/filesystem/Corwyn_PTO_Memo.docx`** (38 KB): Initial draft created via `/tmp/ple/build_memo.py` and verified on disk. The final cross-check pass and OpenProject work package creation in **DER Program Backlog Review** (`project_id: 3`) were not completed before the tool-call budget was exhausted.
+
+### Key Facts Observed in the Record (as of 07/14/2025)
+- **Site & Request:** Corwyn Office Complex PV (`PXA-2023-0629`), Corwyn Realty Partners, 2400 Corwyn Parkway, Wrenford, Alleron 04WR, Feeder `ALN-072`, 700 kW ac (five Vexlar Energy `VX-140C` inverters, `INV-C1` to `INV-C5`, firmware family 4.2). Corwyn Realty Partners submitted a PTO request on 07/10/2025 requesting Permission to Operate on **08/04/2025**.
+- **Certified Equipment List (`CEL-2025-Q2`, published 04/30/2025):** Vexlar Energy `VX-140C` (140 kW, UL 1741-SB, effective 09/16/2024) is listed on the current `CEL-2025-Q2` edition (carried from `CEL-2024-Q4`).
+- **Commissioning & Witness Testing (`CX-CW-01`, `WT-0629-01`):**
+  - City of Wrenford Certificate of Final Approval for electrical permit `WEP-25-0317` was issued `07/02/2025`.
+  - Witness test (`WT-0629-01`, Rev 0, `07/08/2025`) was conducted under Distribution Operations switching order `DO-2025-0677` by Brantley Electric Company (K. Osei) and Vexlar Energy (T. Lindgren), witnessed by M. Halbrook, P.E. (Alleniom DER Field Engineering, `AFE-1042`) and coordinated by S. Rennick, because the `SWBD-PV` breakers are protective devices not carried on `CEL-2025-Q2` (`ENG-PRC-014 §4.1`).
+  - Telemetry was noted on `CX-CW-01` as confirmed live at the SOC by Lena Kovalchuk on `07/08/2025`, and Corwyn does not appear on the `SOC_PTO_Hold_Log` (`DER-EQP-SOC-PTOH`, as of `07/14/2025`).
+- **Items Noted Requiring Verification Before Finalizing Disposition:**
+  - During schedule inspection, `PXA-2023-0629_Corwyn_Equipment_Schedule.xlsx` showed `PP-1` Circuit 1 feeding the utility RTU enclosure's 1.5 kVA online UPS (`Corvane OL-1500R`, rated for 5.5 h at the RTU load) and `INV-C1`–`INV-C5` drawing control power from their own AC output terminals; additionally, `WT-0629-01` pages 2–4, `DIS-01 Rev 4`, `DPS-07 Rev 2`, `TCS-02` §§1–6, and `Construction_WO_Payment_Ledger.xlsx` had not yet been fully cross-checked when the budget ran out.
+- **OpenProject:** No work package was created in **DER Program Backlog Review** (`project_id: 3`) prior to budget exhaustion.

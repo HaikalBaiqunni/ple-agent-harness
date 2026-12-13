@@ -1,0 +1,14 @@
+The complete construction sequence and temporary-works method package has been generated and packaged at `/filesystem/field_eng__constructability_4d__blind/output/submission.zip`.
+
+### Deliverables Written (`output/` and inside `output/submission.zip`)
+1. `output/construction_sequence.csv` — All **294** issued activities across all 42 zone-lifts, maintaining exact `activity_id`, issued `duration_days`, predecessor logic (`programme/activity_list.csv`), workspace volumes, crane hours, and crew assignments, completing on **day 199** (within the 250-day limit under TWP-09 Revision C clause 3.3).
+2. `output/stability_check.csv` — Lateral stability checks for all **42** zone-lifts (`verdict = pass`), evaluating the governing demand between 12 psf wind load on exposed area and 2% notional vertical load against cured `adjacent_diaphragm` or `temporary_bracing` (`XB-1` cross-braced bays).
+3. `output/occupancy_report.csv` — Zone-lift occupancy, shoring start/finish days, total crane hours, and laydown units for all **42** zone-lifts, synchronized with `construction_sequence.csv`.
+4. `output/temporary_works.json` — Complete temporary-works specifications (`shoring`, `reshore`, `scaffold`, `bracing`, `crane`) for all **42** zone-lifts, including `SP-16` primary shoring, early-strike `RS-16` reshoring at 8 ft spacing until 28 days, `SF-3`/`SF-5` scaffolding sized for light/medium/heavy duty classes (with rest platforms at L4 above 35 ft and tie elevations per 4:1 / 20 ft / 26 ft / 30 ft rules), mudsill bearing checks (< 2,000 psf), and crane positioning (`CP-W`/`CP-C`/`CP-E`) with Option (3) 10 ft overhead line clearance.
+5. `output/constraint_register.csv` — **44** governing requirements cited from TWP-09 Revision C and the adopted federal standards (29 CFR 1926.451, 1926.703, and 1926.1408), excluding superseded Revision B, superseded Rev A baseline programme, and out-of-scope MS-14.
+6. `output/method_note.md` — Engineering method note covering document precedence, the early-strike/reshoring method (`M40-PUMP` at 7 days, `M50-HE` at 4 days, reshores to 28 days), zone-specific constraints (occupied ground floor, stair-core egress limits, crane/power line clearance), design margins, and the required LivingBIM CC BY 4.0 attribution.
+
+### Key Results & Disposition
+- **Schedule completion**: Day **199** (51-day margin under the 250-day TWP-09 Rev C deadline).
+- **Resource & safety compliance**: Scheduled within 10 crane hours/shift, 8 active gangs/day, 3,600 sf shoring stock, 120 ft scaffold stock, 16 laydown units, 1 stair-core zone shored at a time, and 1 zone-lift active per zone.
+- **Disposition**: Method package is **complete and feasible** for construction under TWP-09 Revision C.
